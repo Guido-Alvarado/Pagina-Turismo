@@ -1,0 +1,301 @@
+/* ----------- ESTILO GENERAL ----------- */
+body {
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: #f6f6f6;
+  margin: 0;
+  color: #222;
+}
+header {
+  background: linear-gradient(90deg, #b4e2ff 0%, hsl(0, 73%, 22%) 100%);
+  color: #fff;
+  padding: 1.5rem 0;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  z-index: 10;
+}
+header h1 {
+ color:hsl(0, 88%, 3%);
+  margin: 0.3em 0 0.1em 0;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+header p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+main {
+  max-width: 1100px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  padding: 2rem;
+}
+section {
+  margin-bottom: 2.5rem;
+}
+h2 {
+  color: #029be5;
+  margin-bottom: 1em;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+/* ----------- GALERÍA ----------- */
+.gallery-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+.gallery-item {
+  flex: 1 1 220px;
+  max-width: 330px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.11);
+  background: #f8f8f8;
+  margin-bottom: 1rem;
+  position: relative;
+}
+.gallery-item img,
+.gallery-item video {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  object-fit: cover;
+  aspect-ratio: 16/10;
+}
+/* ----------- CALENDARIO Y RESERVA ----------- */
+.booking-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+}
+.calendar-box {
+  background: #f4faff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  min-width: 230px;
+  flex: 1 1 250px;
+}
+.calendar-box label {
+  display: block;
+  margin-bottom: .5em;
+  font-weight: 600;
+  color: #1b7ad1;
+}
+.calendar-box input[type="date"] {
+  padding: .5em;
+  width: 90%;
+  border-radius: 5px;
+  border: 1px solid #b9d7f3;
+  margin-bottom: 1em;
+  font-size: 1em;
+}
+.calendar-box .price-output {
+  font-size: 1.1em;
+  color: #17a262;
+  font-weight: 600;
+  margin-bottom: 1em;
+}
+.calendar-box button {
+  background: #029be5;
+  color: #fff;
+  border: none;
+  padding: .7em 1.5em;
+  border-radius: 6px;
+  font-size: 1em;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.calendar-box button:hover {
+  background: #0177b5;
+}
+/* ----------- DESCRIPCIÓN ----------- */
+.descripcion {
+  background: #fffbe9;
+  border: 1px solid #f7e6b0;
+  border-radius: 12px;
+  padding: 1.2rem;
+  font-size: 1.08em;
+  box-shadow: 0 1px 6px rgba(220,180,120,0.06);
+}
+/* ----------- INFO TURÍSTICA ----------- */
+.turistica-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.2rem;
+}
+.turistica-item {
+  background: #eaf6ff;
+  border-radius: 9px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  font-size: 0.98em;
+}
+.turistica-item h4 {
+  margin-top: 0;
+  color: #029be5;
+  font-size: 1.08em;
+  margin-bottom: .5em;
+}
+/* ----------- ANFITRIÓN ----------- */
+.host-profile {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  background: #f4faff;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  max-width: 500px;
+}
+.host-profile img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.host-bio {
+  font-size: 1em;
+  color: #1b7ad1;
+  font-weight: 500;
+}
+/* ----------- FAQ ----------- */
+.faq-container {
+  background: #eaf6ff;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: .5rem;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+.faq-question {
+  margin: 0;
+  font-weight: 600;
+  color: #029be5;
+  cursor: pointer;
+  transition: color .2s;
+}
+.faq-question:hover {
+  color: #0177b5;
+}
+.faq-answer {
+  display: none;
+  margin: .5em 0 0 0;
+  color: #444;
+  font-size: 0.97em;
+}
+/* ----------- SUGERENCIAS ----------- */
+.sugerencias-container {
+  background: #f4faff;
+  border-radius: 10px;
+  padding: 1.2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+.reviews-list {
+  margin: 1.2em 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+.review-item {
+  border-bottom: 1px solid #cbe1fa;
+  padding: .8em 0;
+  font-size: 0.97em;
+}
+.review-item:last-child { border-bottom: none; }
+/* ----------- FOOTER ----------- */
+footer {
+  text-align: center;
+  background: #0177b5;
+  color: #fff;
+  padding: 1.2rem 0 .6rem 0;
+  font-size: .97em;
+  margin-top: 2em;
+  border-radius: 0 0 12px 12px;
+}
+/* ----------- RESPONSIVO ----------- */
+@media (max-width: 700px) {
+  main { padding: .8rem; }
+  .booking-container { flex-direction: column; }
+  .host-profile { flex-direction: column; text-align: center;}
+  header h1 { font-size: 1.4rem; }
+}
+
+/* ----------- PANEL DE ADMINISTRACIÓN ----------- */
+.admin-panel {
+  background: #f4faff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border: 2px dashed #029be5;
+}
+.admin-panel h3 {
+  color: #029be5;
+  margin-top: 0;
+}
+.admin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.admin-controls input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.5rem;
+  border: 1px solid #b9d7f3;
+  border-radius: 5px;
+}
+.admin-controls button {
+  background: #029be5;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.admin-controls button:hover {
+  background: #0177b5;
+}
+.media-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.media-item {
+  position: relative;
+  width: 150px;
+  height: 100px;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.media-item img, .media-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media-item .delete-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(255,0,0,0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

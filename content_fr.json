@@ -1,0 +1,76 @@
+{
+  "header": {
+    "title": "Salta Capital - Location de Vacances Premium",
+    "subtitle": "Vivez Salta depuis le cœur de la ville !"
+  },
+  "gallery": {
+    "title": "Galerie"
+  },
+  "booking": {
+    "title": "Réservez votre séjour",
+    "entryLabel": "Date d'arrivée :",
+    "exitLabel": "Date de départ :",
+    "priceDefault": "Sélectionnez les dates pour voir le prix.",
+    "payButton": "Payer maintenant",
+    "secureBooking": "Réservez en toute sécurité ! <br> Paiements protégés et calendrier synchronisé avec Booking.com."
+  },
+  "description": {
+    "title": "Description de l'hébergement",
+    "text": "<strong>Emplacement stratégique :</strong> Au centre de Salta, à seulement deux pâtés de maisons de la place principale. Entouré de supermarchés, boulangeries, charcuteries, bars, cafés, musées et du belvédère. L'hébergement offre confort et sécurité, idéal pour les familles et les voyageurs. Pièces lumineuses, cuisine équipée, WiFi rapide, climatisation et tous les services inclus.",
+    "features": [
+      "Capacité : jusqu'à 5 personnes",
+      "Deux chambres, salle de bain privée, salon, cuisine-salle à manger",
+      "Parking optionnel"
+    ]
+  },
+  "tourism": {
+    "title": "Informations touristiques et attractions",
+    "items": [
+      {"title": "Plaza 9 de Julio", "desc": "Centre historique, musées, bars et cafés à quelques mètres de l'hébergement."},
+      {"title": "Cerro San Bernardo", "desc": "Belvédère panoramique et accès au téléphérique."},
+      {"title": "Cafayate", "desc": "Vallées, caves, vins et paysages uniques à 2h en voiture."},
+      {"title": "Cachi", "desc": "Village de montagne pittoresque, architecture coloniale et artisanat."},
+      {"title": "Seclantás & La Poma", "desc": "Route des artisans, nature et culture andine."},
+      {"title": "Iruya & Tolar Grande", "desc": "Villages magiques, paysages époustouflants et expériences uniques."},
+      {"title": "Purmamarca & Tilcara", "desc": "Quebrada de Humahuaca, colline aux sept couleurs et culture de Jujuy."}
+    ]
+  },
+  "host": {
+    "title": "Rencontrez l'hôte",
+    "name": "Martín",
+    "bio": "Bonjour, je suis Martín, passionné par Salta et l'hospitalité. Je vis dans la ville depuis plus de 20 ans et j'aime partager les secrets de la région avec les voyageurs. Toujours disponible pour vous aider et vous recommander le meilleur de la région.",
+    "img": "https://randomuser.me/api/portraits/men/32.jpg"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "questions": [
+      {"q": "Le WiFi est-il disponible ?", "a": "Oui, l'hébergement dispose d'un WiFi haut débit sans frais supplémentaires."},
+      {"q": "Les animaux sont-ils acceptés ?", "a": "Veuillez demander à l'avance, les petits animaux sont acceptés sur demande."},
+      {"q": "Le petit-déjeuner est-il inclus ?", "a": "Non, mais il y a des boulangeries et des cafés à moins de 100 mètres."},
+      {"q": "Comment effectuer le paiement ?", "a": "Vous pouvez payer en ligne par carte ou PayPal, ou en espèces à l'arrivée."},
+      {"q": "Comment éviter la double réservation ?", "a": "Le calendrier est synchronisé avec Booking.com pour éviter les doublons."},
+      {"q": "Puis-je annuler la réservation ?", "a": "Oui, vous pouvez annuler jusqu'à 48h avant sans frais."}
+    ]
+  },
+  "reviews": {
+    "title": "Suggestions et expériences de nos hôtes",
+    "list": [
+      {"name": "Ana", "text": "Martín nous a recommandé une visite incroyable à Cafayate. Nous reviendrons !"},
+      {"name": "Lucas", "text": "Excellente localisation, tout près, maison très confortable."},
+      {"name": "Cecilia", "text": "L'hôte a répondu à toutes nos questions instantanément. Très recommandé !"}
+    ],
+    "suggestion": "Vous avez des suggestions ?",
+    "suggestionBtn": "Envoyer une suggestion",
+    "contact": "Contact rapide",
+    "contactPhone": "+543877654321"
+  },
+  "admin": {
+    "title": "Panneau d'administration - Gestion de la galerie",
+    "desc": "Ici, vous pouvez ajouter ou supprimer des images et des vidéos de la galerie.",
+    "addMedia": "Ajouter à la galerie"
+  },
+  "footer": {
+    "text": "&copy; 2025 Salta Centro Location de Vacances | Design par Martín | ",
+    "email": "info@saltacentro.com"
+  }
+}

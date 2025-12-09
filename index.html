@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alojamiento Premium en Salta Capital</title>
+  
+  <!-- Preconexión para recursos externos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:600,400&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" 
+        crossorigin="anonymous" 
+        referrerpolicy="no-referrer">
+  
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div style="position: absolute; top: 18px; right: 32px; z-index: 20;">
+    <select id="langSelector" style="padding: 0.4em 1em; border-radius: 6px; font-size: 1em;">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+  </div>
+  <header id="headerContainer"></header>
+  <main>
+    <!-- GALERÍA DE FOTOS Y VIDEOS -->
+    <section id="gallerySection"></section>
+    
+    <!-- CALENDARIO Y RESERVA -->
+    <section id="bookingSection"></section>
+    
+    <!-- DESCRIPCIÓN DETALLADA -->
+    <section id="descriptionSection"></section>
+    
+    <!-- INFORMACIÓN TURÍSTICA -->
+    <section id="tourismSection"></section>
+    
+    <!-- PERFIL DEL ANFITRIÓN -->
+    <section id="hostSection"></section>
+    
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="faqSection"></section>
+    
+    <!-- SUGERENCIAS Y MEJORAS -->
+    <section id="reviewsSection"></section>
+    
+    <!-- PANEL DE ADMINISTRACIÓN (solo visible para el administrador) -->
+    <section class="admin-panel" id="adminPanel"></section>
+  </main>
+  
+  <footer id="footerContainer"></footer>
+
+  <!-- Script principal dinámico -->
+  <script src="dynamic.js"></script>
+</body>
+</html>

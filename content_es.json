@@ -1,0 +1,78 @@
+{
+  
+    "header": {
+      "title": "MI.HOGAR.TU.HOGAR - Alquiler Vacacional",
+      "subtitle": "¡Vive Salta desde el corazón de la ciudad!"
+    },
+    "gallery": {
+      "title": "Galería"
+    },
+    "booking": {
+      "title": "Reserva tu estadía",
+      "entryLabel": "Fecha de entrada:",
+      "exitLabel": "Fecha de salida:",
+      "priceDefault": "Seleccione fechas para ver el precio.",
+      "payButton": "Pagar ahora",
+      "secureBooking": "¡Reserva con total seguridad! <br> Pagos protegidos y calendario sincronizado con Booking.com."
+    },
+    "description": {
+      "title": "Descripción del alojamiento",
+      "text": "<strong>Ubicación estratégica:</strong> En pleno centro de Salta capital, a solo dos cuadras de la plaza principal. Rodeado de  bares, cafés, museos y el mirador del cerro,supermercados, fiambrerías, panaderías. El alojamiento ofrece comodidad y seguridad, ideal para familias y viajeros. Ambientes luminosos, cocina equipada, WiFi rápido, aire acondicionado y todos los servicios incluidos.",
+      "features": [
+        "Capacidad: hasta 4 personas",
+        "Dos habitaciones, baño completo, living- comedor, cocina, lavadero",
+        "Estacionamiento pago"
+      ]
+    },
+    "tourism": {
+      "title": "Información turística y atractivos",
+      "items": [
+        {"title": "Plaza 9 de Julio", "desc": "Centro histórico, museos, bares y cafés a metros del alojamiento."},
+        {"title": "Cerro San Bernardo", "desc": "Mirador panorámico y acceso al teleférico."},
+        {"title": "Cafayate", "desc": "Valles, bodegas, vinos y paisajes únicos a 2h en auto."},
+        {"title": "Cachi", "desc": "Pueblo pintoresco de montaña, arquitectura colonial y artesanías."},
+        {"title": "Seclantás & La Poma", "desc": "Ruta de los artesanos, naturaleza y cultura andina."},
+        {"title": "Iruya & Tolar Grande", "desc": "Pueblos mágicos, paisajes deslumbrantes y experiencias únicas."},
+        {"title": "Purmamarca & Tilcara", "desc": "Quebrada de Humahuaca, cerro de los siete colores y cultura jujeña."}
+      ]
+    },
+    "host": {
+      "title": "Conocé al anfitrión",
+      "name": "Martín",
+      "bio": "Hola, soy Martín, apasionado por Salta y la hospitalidad. Vivo en la ciudad hace más de 20 años y me encanta compartir los secretos de la región con los viajeros. Siempre disponible para ayudarte y recomendarte lo mejor de la zona.",
+      "img": "https://randomuser.me/api/portraits/men/32.jpg"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "questions": [
+        {"q": "¿Hay WiFi disponible?", "a": "Sí, el alojamiento dispone de WiFi de alta velocidad sin costo adicional."},
+        {"q": "¿Se aceptan mascotas?", "a": "Consultar previamente, se aceptan mascotas pequeñas bajo pedido."},
+        {"q": "¿Está incluido el desayuno?", "a": "No, pero hay panaderías y cafeterías a menos de 100 metros."},
+        {"q": "¿Cómo se realiza el pago?", "a": "Puedes pagar online con tarjeta o PayPal, o en efectivo al ingresar."},
+        {"q": "¿Cómo se evita la doble reserva?", "a": "El calendario está sincronizado con Booking.com para evitar duplicados."},
+        {"q": "¿Puedo cancelar la reserva?", "a": "Sí, puedes cancelar hasta 48h antes sin cargo."}
+      ]
+    },
+    "reviews": {
+      "title": "Sugerencias y experiencias de nuestros huéspedes",
+      "list": [
+        {"name": "Ana", "text": "Martín nos recomendó un tour increíble por Cafayate. ¡Volveremos!"},
+        {"name": "Lucas", "text": "Excelente ubicación, todo cerca, la casa muy cómoda."},
+        {"name": "Cecilia", "text": "El anfitrión resolvió todas nuestras dudas al instante. ¡Muy recomendable!"}
+      ],
+      "suggestion": "¿Tienes sugerencias?",
+      "suggestionBtn": "Enviar sugerencia",
+      "contact": "Contacto rápido",
+      "contactPhone": "+543877654321"
+    },
+    "admin": {
+      "title": "Panel de Administración - Gestión de Galería",
+      "desc": "Aquí puedes agregar o eliminar imágenes y videos de la galería.",
+      "addMedia": "Agregar a la galería"
+    },
+    "footer": {
+      "text": "&copy; 2025 Salta Centro Alquiler Vacacional | Diseño por Martín | ",
+      "email": "info@saltacentro.com"
+    
+  }
+}
