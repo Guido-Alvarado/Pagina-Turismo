@@ -25,15 +25,142 @@
       ]
     },
     "tourism": {
-      "title": "Información turística y atractivos",
+      "title": "Descubre Salta",
+      "subtitle": "Los mejores destinos turísticos desde tu alojamiento",
       "items": [
-        {"title": "Plaza 9 de Julio", "desc": "Centro histórico, museos, bares y cafés a metros del alojamiento."},
-        {"title": "Cerro San Bernardo", "desc": "Mirador panorámico y acceso al teleférico."},
-        {"title": "Cafayate", "desc": "Valles, bodegas, vinos y paisajes únicos a 2h en auto."},
-        {"title": "Cachi", "desc": "Pueblo pintoresco de montaña, arquitectura colonial y artesanías."},
-        {"title": "Seclantás & La Poma", "desc": "Ruta de los artesanos, naturaleza y cultura andina."},
-        {"title": "Iruya & Tolar Grande", "desc": "Pueblos mágicos, paisajes deslumbrantes y experiencias únicas."},
-        {"title": "Purmamarca & Tilcara", "desc": "Quebrada de Humahuaca, cerro de los siete colores y cultura jujeña."}
+        {
+          "title": "Plaza 9 de Julio",
+          "shortDesc": "El corazón histórico y cultural de Salta",
+          "fullDesc": "La Plaza 9 de Julio es el centro neurálgico de la ciudad, fundada en 1582. Rodeada de edificios coloniales y barrocos, cuenta con centenarios naranjos y una recova que se mantiene prácticamente intacta. Es el punto de partida ideal para conocer Salta.",
+          "distance": "200 metros",
+          "time": "2 minutos caminando",
+          "images": [
+            "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1555881603-5d5b12e8f9b0?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=800&q=80"
+          ],
+          "activities": [
+            "Visitar la Catedral Basílica",
+            "Recorrer el Cabildo Histórico",
+            "Conocer el MAAM (Museo de Alta Montaña)",
+            "Disfrutar de cafés y restaurantes típicos",
+            "Pasear por las peatonales Florida y Alberdi"
+          ]
+        },
+        {
+          "title": "Cerro San Bernardo",
+          "shortDesc": "Mirador natural a 1.454 msnm",
+          "fullDesc": "Reserva natural municipal que ofrece las mejores vistas panorámicas de Salta y el Valle de Lerma. Accesible en teleférico, por escalinatas (1.070 escalones) o en auto. En la cima encontrarás miradores, cascada artificial, oratorio y venta de artesanías.",
+          "distance": "1.5 km",
+          "time": "5 min en auto / 15 min caminando",
+          "images": [
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80"
+          ],
+          "activities": [
+            "Subir en teleférico panorámico",
+            "Trekking por las escalinatas",
+            "Fotografía panorámica 360°",
+            "Visitar la cascada artificial",
+            "Disfrutar del atardecer sobre la ciudad"
+          ]
+        },
+        {
+          "title": "Cafayate",
+          "shortDesc": "Capital del vino Torrontés",
+          "fullDesc": "Ubicado a 192 km en los Valles Calchaquíes, Cafayate es famoso por sus bodegas de vino Torrontés. El camino incluye la espectacular Quebrada de las Conchas con formaciones como la Garganta del Diablo y el Anfiteatro natural.",
+          "distance": "192 km",
+          "time": "3 horas en auto",
+          "images": [
+            "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1596363505729-4190a9506133?auto=format&fit=crop&w=800&q=80"
+          ],
+          "activities": [
+            "Tour de bodegas con degustación de Torrontés",
+            "Visitar la Quebrada de las Conchas",
+            "Conocer el Anfiteatro y Garganta del Diablo",
+            "Recorrer la Plaza 20 de Febrero",
+            "Comprar vinos artesanales y artesanías"
+          ]
+        },
+        {
+          "title": "Cachi",
+          "shortDesc": "Pueblo colonial a 2.280 msnm",
+          "fullDesc": "Pintoresco pueblo de montaña con casas de adobe blanco y arquitectura colonial perfectamente conservada. El camino atraviesa la Cuesta del Obispo y el Parque Nacional Los Cardones, con paisajes de altura inolvidables.",
+          "distance": "157 km",
+          "time": "3 horas en auto",
+          "images": [
+            "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=800&q=80"
+          ],
+          "activities": [
+            "Visitar la Iglesia San José (madera de cardón)",
+            "Recorrer el Parque Nacional Los Cardones",
+            "Conocer el Museo Arqueológico Pío Pablo Díaz",
+            "Pasear por la Plaza 9 de Julio",
+            "Degustar gastronomía regional (humitas, tamales)"
+          ]
+        },
+        {
+          "title": "Salinas Grandes",
+          "shortDesc": "Desierto de sal a 3.450 msnm",
+          "fullDesc": "Impresionante desierto de sal de más de 12.000 hectáreas compartido entre Salta y Jujuy. El paisaje blanco infinito crea efectos visuales únicos. Durante la estación húmeda se forma un espejo natural espectacular.",
+          "distance": "222 km",
+          "time": "3 horas y 15 min en auto",
+          "images": [
+            "https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1682687221038-404cb8830901?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1682687220063-4742bd7fd538?auto=format&fit=crop&w=800&q=80"
+          ],
+          "activities": [
+            "Fotografía creativa en el desierto de sal",
+            "Visitar pozas de extracción de sal",
+            "Comprar sal artesanal y artesanías",
+            "Ver el efecto espejo (enero-marzo)",
+            "Disfrutar del paisaje lunar único"
+          ]
+        },
+        {
+          "title": "Iruya",
+          "shortDesc": "Pueblo mágico a 2.780 msnm",
+          "fullDesc": "Pueblo de ensueño con calles empedradas y casas de adobe, suspendido entre cerros. Población mayoritariamente indígena que mantiene vivas sus tradiciones ancestrales. Acceso por camino de ripio desde Humahuaca (Jujuy).",
+          "distance": "329 km",
+          "time": "4 horas y 30 min en auto",
+          "images": [
+            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80"
+          ],
+          "activities": [
+            "Trekking a San Isidro (pueblo vecino)",
+            "Visitar el Mirador de la Cruz",
+            "Conocer la cultura andina auténtica",
+            "Fotografía de paisajes de montaña",
+            "Observación de estrellas nocturnas"
+          ]
+        },
+        {
+          "title": "Purmamarca",
+          "shortDesc": "Cerro de los Siete Colores",
+          "fullDesc": "Pueblo en la Quebrada de Humahuaca (Patrimonio UNESCO) famoso por su Cerro de los Siete Colores, formación geológica multicolor única. Conserva arquitectura de adobe y ofrece una feria artesanal permanente en su plaza principal.",
+          "distance": "280 km",
+          "time": "4 horas en auto",
+          "images": [
+            "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80"
+          ],
+          "activities": [
+            "Fotografiar el Cerro de los 7 Colores",
+            "Recorrer el Paseo de los Colorados",
+            "Visitar la Iglesia de Santa Rosa (1648)",
+            "Comprar artesanías en la feria",
+            "Probar comida andina tradicional"
+          ]
+        }
       ]
     },
     "host": {

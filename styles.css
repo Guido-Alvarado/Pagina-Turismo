@@ -299,3 +299,348 @@ footer {
   align-items: center;
   justify-content: center;
 }
+
+/* ----------- CARRUSEL TURÍSTICO ----------- */
+#tourismSection {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  margin-bottom: 3rem;
+}
+
+#tourismSection h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #1a1a2e;
+  margin-bottom: 0.5rem;
+}
+
+.tourism-subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.tourism-carousel {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.carousel-container {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+.carousel-slide {
+  display: none;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.carousel-slide.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.carousel-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-content {
+  padding: 2rem;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.carousel-title {
+  font-size: 1.8rem;
+  color: #029be5;
+  margin: 0;
+  font-weight: 700;
+}
+
+.carousel-location-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
+
+.carousel-distance,
+.carousel-time {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.carousel-distance i,
+.carousel-time i {
+  color: #029be5;
+}
+
+.carousel-short-desc {
+  font-size: 1.1rem;
+  color: #555;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.carousel-full-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+.carousel-activities {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.carousel-activities h4 {
+  color: #029be5;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.activities-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+}
+
+.activities-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: white;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #333;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.activities-list li:hover {
+  transform: translateX(5px);
+  box-shadow: 0 2px 8px rgba(2, 155, 229, 0.2);
+}
+
+.activities-list li i {
+  color: #17a262;
+  font-size: 1.1rem;
+}
+
+.carousel-nav {
+  position: absolute;
+  top: 200px;
+  transform: translateY(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+.carousel-btn {
+  pointer-events: all;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #029be5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all 0.3s;
+}
+
+.carousel-btn:hover {
+  background: #029be5;
+  color: white;
+  transform: scale(1.1);
+}
+
+.carousel-btn:active {
+  transform: scale(0.95);
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  padding: 1rem 0;
+}
+
+.carousel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ccc;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0;
+}
+
+.carousel-dot:hover {
+  background: #029be5;
+  transform: scale(1.2);
+}
+
+.carousel-dot.active {
+  background: #029be5;
+  width: 32px;
+  border-radius: 6px;
+}
+
+.carousel-thumbnails {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  overflow-x: auto;
+  padding: 1rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: #029be5 #f0f0f0;
+}
+
+.carousel-thumbnails::-webkit-scrollbar {
+  height: 8px;
+}
+
+.carousel-thumbnails::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+
+.carousel-thumbnails::-webkit-scrollbar-thumb {
+  background: #029be5;
+  border-radius: 4px;
+}
+
+.carousel-thumbnail {
+  flex-shrink: 0;
+  width: 120px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.carousel-thumbnail:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.carousel-thumbnail.active {
+  border-color: #029be5;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px #029be5;
+}
+
+.carousel-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-thumbnail-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: white;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  #tourismSection {
+    padding: 1.5rem 1rem;
+  }
+  
+  .carousel-image {
+    height: 250px;
+  }
+  
+  .carousel-content {
+    padding: 1.5rem;
+  }
+  
+  .carousel-title {
+    font-size: 1.4rem;
+  }
+  
+  .carousel-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .carousel-location-info {
+    align-items: flex-start;
+  }
+  
+  .activities-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  .carousel-nav {
+    top: 125px;
+    padding: 0 0.5rem;
+  }
+  
+  .carousel-thumbnails {
+    gap: 0.5rem;
+  }
+  
+  .carousel-thumbnail {
+    width: 100px;
+    height: 70px;
+  }
+}

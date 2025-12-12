@@ -77,11 +77,199 @@ function renderDescription(content) {
 
 function renderTourism(content) {
   const section = document.getElementById('tourismSection');
-  section.innerHTML = `<h2>${content.tourism.title}</h2>
-    <div class="turistica-grid">
-      ${content.tourism.items.map(item => `<div class="turistica-item"><h4>${item.title}</h4><span>${item.desc}</span></div>`).join('')}
-    </div>`;
+  
+  // Crear HTML del carrusel
+  const carouselHTML = `
+    <h2>${content.tourism.title}</h2>
+    <p class="tourism-subtitle">${content.tourism.subtitle}</p>
+    <div class="tourism-carousel">
+      <div class="carousel-container">
+        ${content.tourism.items.map((item, index) => `
+          <div class="carousel-slide ${index === 0 ? 'active' : ''}" data-index="${index}">
+            <img src="${item.images[0]}" alt="${item.title}" class="carousel-image">
+            <div class="carousel-content">
+              <div class="carousel-header">
+                <h3 class="carousel-title">${item.title}</h3>
+                <div class="carousel-location-info">
+                  <div class="carousel-distance">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>${item.distance}</span>
+                  </div>
+                  <div class="carousel-time">
+                    <i class="fas fa-clock"></i>
+                    <span>${item.time}</span>
+                  </div>
+                </div>
+              </div>
+              <p class="carousel-short-desc">${item.shortDesc}</p>
+              <p class="carousel-full-desc">${item.fullDesc}</p>
+              <div class="carousel-activities">
+                <h4><i class="fas fa-hiking"></i> Qué hacer aquí</h4>
+                <ul class="activities-list">
+                  ${item.activities.map(activity => `
+                    <li><i class="fas fa-check-circle"></i> ${activity}</li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+        
+        <!-- Navegación con flechas -->
+        <div class="carousel-nav">
+          <button class="carousel-btn carousel-prev" aria-label="Anterior">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="carousel-btn carousel-next" aria-label="Siguiente">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Indicadores de puntos -->
+      <div class="carousel-dots">
+        ${content.tourism.items.map((_, index) => `
+          <button class="carousel-dot ${index === 0 ? 'active' : ''}" data-index="${index}" aria-label="Ir a ${content.tourism.items[index].title}"></button>
+        `).join('')}
+      </div>
+      
+      <!-- Thumbnails de navegación -->
+      <div class="carousel-thumbnails">
+        ${content.tourism.items.map((item, index) => `
+          <div class="carousel-thumbnail ${index === 0 ? 'active' : ''}" data-index="${index}">
+            <img src="${item.images[0]}" alt="${item.title}">
+            <div class="carousel-thumbnail-title">${item.title}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  
+  section.innerHTML = carouselHTML;
+  
+  // Inicializar funcionalidad del carrusel
+  initCarousel(content.tourism.items);
 }
+
+function initCarousel(items) {
+  let currentSlide = 0;
+  let currentImageIndex = 0;
+  
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dots = document.querySelectorAll('.carousel-dot');
+  const thumbnails = document.querySelectorAll('.carousel-thumbnail');
+  const prevBtn = document.querySelector('.carousel-prev');
+  const nextBtn = document.querySelector('.carousel-next');
+  
+  function showSlide(index) {
+    // Asegurar que el índice esté en rango
+    if (index >= items.length) index = 0;
+    if (index < 0) index = items.length - 1;
+    
+    currentSlide = index;
+    currentImageIndex = 0; // Reset image index when changing slides
+    
+    // Actualizar slides
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === currentSlide);
+    });
+    
+    // Actualizar imagen del slide actual
+    const currentSlideElement = slides[currentSlide];
+    const img = currentSlideElement.querySelector('.carousel-image');
+    img.src = items[currentSlide].images[currentImageIndex];
+    
+    // Actualizar dots
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentSlide);
+    });
+    
+    // Actualizar thumbnails
+    thumbnails.forEach((thumb, i) => {
+      thumb.classList.toggle('active', i === currentSlide);
+    });
+    
+    // Scroll automático al thumbnail activo
+    const activeThumbnail = thumbnails[currentSlide];
+    if (activeThumbnail) {
+      activeThumbnail.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center'
+      });
+    }
+  }
+  
+  function changeImage(direction) {
+    const currentItem = items[currentSlide];
+    if (!currentItem.images || currentItem.images.length <= 1) return;
+    
+    currentImageIndex += direction;
+    if (currentImageIndex >= currentItem.images.length) currentImageIndex = 0;
+    if (currentImageIndex < 0) currentImageIndex = currentItem.images.length - 1;
+    
+    const currentSlideElement = slides[currentSlide];
+    const img = currentSlideElement.querySelector('.carousel-image');
+    img.src = currentItem.images[currentImageIndex];
+  }
+  
+  // Navegación con botones
+  prevBtn.addEventListener('click', () => {
+    const currentItem = items[currentSlide];
+    if (currentItem.images && currentItem.images.length > 1 && currentImageIndex > 0) {
+      changeImage(-1);
+    } else {
+      showSlide(currentSlide - 1);
+    }
+  });
+  
+  nextBtn.addEventListener('click', () => {
+    const currentItem = items[currentSlide];
+    if (currentItem.images && currentItem.images.length > 1 && currentImageIndex < currentItem.images.length - 1) {
+      changeImage(1);
+    } else {
+      showSlide(currentSlide + 1);
+    }
+  });
+  
+  // Navegación con dots
+  dots.forEach(dot => {
+    dot.addEventListener('click', (e) => {
+      const index = parseInt(e.currentTarget.dataset.index);
+      showSlide(index);
+    });
+  });
+  
+  // Navegación con thumbnails
+  thumbnails.forEach(thumb => {
+    thumb.addEventListener('click', (e) => {
+      const index = parseInt(e.currentTarget.dataset.index);
+      showSlide(index);
+    });
+  });
+  
+  // Navegación con teclado
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      const currentItem = items[currentSlide];
+      if (currentItem.images && currentItem.images.length > 1 && currentImageIndex > 0) {
+        changeImage(-1);
+      } else {
+        showSlide(currentSlide - 1);
+      }
+    }
+    if (e.key === 'ArrowRight') {
+      const currentItem = items[currentSlide];
+      if (currentItem.images && currentItem.images.length > 1 && currentImageIndex < currentItem.images.length - 1) {
+        changeImage(1);
+      } else {
+        showSlide(currentSlide + 1);
+      }
+    }
+  });
+}
+
+
 
 function renderHost(content) {
   const section = document.getElementById('hostSection');
