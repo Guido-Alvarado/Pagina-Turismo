@@ -1,578 +1,928 @@
-/* ----------- ESTILO GENERAL ----------- */
+﻿/* ============================================
+   DISEÑO PREMIUM - ALOJAMIENTO SALTA
+   ============================================ */
+
+/* VARIABLES */
+:root {
+  --primary: #0ea5e9;
+  --primary-dark: #0284c7;
+  --secondary: #10b981;
+  --accent: #f59e0b;
+  --dark: #0f172a;
+  --gray: #64748b;
+  --light: #f1f5f9;
+  --white: #ffffff;
+}
+
+/* RESET */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
-  font-family: 'Montserrat', Arial, sans-serif;
-  background: #f6f6f6;
-  margin: 0;
-  color: #222;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  color: var(--dark);
+  background: var(--light);
+  overflow-x: hidden;
 }
-header {
-  background: linear-gradient(90deg, #b4e2ff 0%, hsl(0, 73%, 22%) 100%);
-  color: #fff;
-  padding: 1.5rem 0;
-  text-align: center;
-  position: sticky;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   NAVEGACIÓN
+   ============================================ */
+.modern-nav {
+  position: fixed;
   top: 0;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  z-index: 10;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-header h1 {
- color:hsl(0, 88%, 3%);
-  margin: 0.3em 0 0.1em 0;
-  font-size: 2rem;
-  letter-spacing: 1px;
-}
-header p {
-  margin: 0;
-  font-size: 1.1rem;
-}
-main {
-  max-width: 1100px;
-  margin: 2rem auto;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
-  padding: 2rem;
-}
-section {
-  margin-bottom: 2.5rem;
-}
-h2 {
-  color: #029be5;
-  margin-bottom: 1em;
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-}
-/* ----------- GALERÍA ----------- */
-.gallery-container {
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem 2rem;
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: center;
 }
-.gallery-item {
-  flex: 1 1 220px;
-  max-width: 330px;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.11);
-  background: #f8f8f8;
-  margin-bottom: 1rem;
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+}
+
+.nav-brand i {
+  font-size: 1.75rem;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  color: var(--dark);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
   position: relative;
+  transition: all 0.3s;
+  letter-spacing: 0.3px;
 }
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.lang-selector {
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--primary);
+  border-radius: 10px;
+  background: white;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.lang-selector:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(14, 165, 233, 0.3);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  transition: background-image 1.2s ease-in-out;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg,
+      rgba(14, 165, 233, 0.85) 0%,
+      rgba(2, 132, 199, 0.75) 50%,
+      rgba(16, 185, 129, 0.7) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  max-width: 1000px;
+  padding: 3rem;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  margin-bottom: 3rem;
+  font-weight: 400;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  opacity: 0.95;
+  letter-spacing: 0.5px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.2rem 3rem;
+  border-radius: 60px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: white;
+  color: var(--primary);
+}
+
+.btn-primary:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  background: var(--light);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 3px solid white;
+  backdrop-filter: blur(15px);
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: var(--primary);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.hero-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  font-size: 1.75rem;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.hero-nav:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-50%) scale(1.15);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hero-prev {
+  left: 3rem;
+}
+
+.hero-next {
+  right: 3rem;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   SECCIONES GENERALES
+   ============================================ */
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+section {
+  padding: 6rem 0;
+}
+
+section h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 4rem;
+  text-align: center;
+  position: relative;
+  letter-spacing: -1px;
+}
+
+section h2::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 3px;
+}
+
+/* ============================================
+   GALERÍA
+   ============================================ */
+#gallerySection {
+  background: white;
+  border-radius: 30px;
+  padding: 5rem 4rem;
+  margin-top: 4rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+}
+
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  aspect-ratio: 4/3;
+  cursor: pointer;
+}
+
+.gallery-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(16, 185, 129, 0.3));
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 1;
+}
+
+.gallery-item:hover::before {
+  opacity: 1;
+}
+
+.gallery-item:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
 .gallery-item img,
 .gallery-item video {
   width: 100%;
-  display: block;
-  border-radius: 10px;
+  height: 100%;
   object-fit: cover;
-  aspect-ratio: 16/10;
-}
-/* ----------- CALENDARIO Y RESERVA ----------- */
-.booking-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  align-items: flex-start;
-}
-.calendar-box {
-  background: #f4faff;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  min-width: 230px;
-  flex: 1 1 250px;
-}
-.calendar-box label {
   display: block;
-  margin-bottom: .5em;
-  font-weight: 600;
-  color: #1b7ad1;
-}
-.calendar-box input[type="date"] {
-  padding: .5em;
-  width: 90%;
-  border-radius: 5px;
-  border: 1px solid #b9d7f3;
-  margin-bottom: 1em;
-  font-size: 1em;
-}
-.calendar-box .price-output {
-  font-size: 1.1em;
-  color: #17a262;
-  font-weight: 600;
-  margin-bottom: 1em;
-}
-.calendar-box button {
-  background: #029be5;
-  color: #fff;
-  border: none;
-  padding: .7em 1.5em;
-  border-radius: 6px;
-  font-size: 1em;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background 0.2s;
-}
-.calendar-box button:hover {
-  background: #0177b5;
-}
-/* ----------- DESCRIPCIÓN ----------- */
-.descripcion {
-  background: #fffbe9;
-  border: 1px solid #f7e6b0;
-  border-radius: 12px;
-  padding: 1.2rem;
-  font-size: 1.08em;
-  box-shadow: 0 1px 6px rgba(220,180,120,0.06);
-}
-/* ----------- INFO TURÍSTICA ----------- */
-.turistica-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1.2rem;
-}
-.turistica-item {
-  background: #eaf6ff;
-  border-radius: 9px;
-  padding: 1rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-  font-size: 0.98em;
-}
-.turistica-item h4 {
-  margin-top: 0;
-  color: #029be5;
-  font-size: 1.08em;
-  margin-bottom: .5em;
-}
-/* ----------- ANFITRIÓN ----------- */
-.host-profile {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  background: #f4faff;
-  border-radius: 10px;
-  padding: 1rem 1.2rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  max-width: 500px;
-}
-.host-profile img {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-.host-bio {
-  font-size: 1em;
-  color: #1b7ad1;
-  font-weight: 500;
-}
-/* ----------- FAQ ----------- */
-.faq-container {
-  background: #eaf6ff;
-  border-radius: 10px;
-  padding: 1rem;
-  margin-bottom: .5rem;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
-}
-.faq-question {
-  margin: 0;
-  font-weight: 600;
-  color: #029be5;
-  cursor: pointer;
-  transition: color .2s;
-}
-.faq-question:hover {
-  color: #0177b5;
-}
-.faq-answer {
-  display: none;
-  margin: .5em 0 0 0;
-  color: #444;
-  font-size: 0.97em;
-}
-/* ----------- SUGERENCIAS ----------- */
-.sugerencias-container {
-  background: #f4faff;
-  border-radius: 10px;
-  padding: 1.2rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-}
-.reviews-list {
-  margin: 1.2em 0 0 0;
-  padding: 0;
-  list-style: none;
-}
-.review-item {
-  border-bottom: 1px solid #cbe1fa;
-  padding: .8em 0;
-  font-size: 0.97em;
-}
-.review-item:last-child { border-bottom: none; }
-/* ----------- FOOTER ----------- */
-footer {
-  text-align: center;
-  background: #0177b5;
-  color: #fff;
-  padding: 1.2rem 0 .6rem 0;
-  font-size: .97em;
-  margin-top: 2em;
-  border-radius: 0 0 12px 12px;
-}
-/* ----------- RESPONSIVO ----------- */
-@media (max-width: 700px) {
-  main { padding: .8rem; }
-  .booking-container { flex-direction: column; }
-  .host-profile { flex-direction: column; text-align: center;}
-  header h1 { font-size: 1.4rem; }
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ----------- PANEL DE ADMINISTRACIÓN ----------- */
-.admin-panel {
-  background: #f4faff;
-  border-radius: 10px;
-  padding: 1.5rem;
-  margin-top: 2rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-  border: 2px dashed #029be5;
+.gallery-item:hover img,
+.gallery-item:hover video {
+  transform: scale(1.1);
 }
-.admin-panel h3 {
-  color: #029be5;
-  margin-top: 0;
-}
-.admin-controls {
+
+/* Estado vacío de galería */
+.gallery-empty-state {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  text-align: center;
+  background: var(--light);
+  border-radius: 20px;
+  border: 3px dashed var(--gray);
+  opacity: 0.7;
 }
-.admin-controls input {
-  flex: 1;
-  min-width: 200px;
-  padding: 0.5rem;
-  border: 1px solid #b9d7f3;
-  border-radius: 5px;
-}
-.admin-controls button {
-  background: #029be5;
-  color: white;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 5px;
-  cursor: pointer;
+
+.gallery-empty-state h3 {
+  font-size: 1.5rem;
+  color: var(--dark);
+  margin-bottom: 0.5rem;
   font-weight: 600;
 }
-.admin-controls button:hover {
-  background: #0177b5;
+
+.gallery-empty-state p {
+  font-size: 1.1rem;
+  color: var(--gray);
+  font-weight: 400;
 }
-.media-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-.media-item {
+
+/* Carrusel de Galería */
+.gallery-container {
   position: relative;
-  width: 150px;
-  height: 100px;
-  border-radius: 5px;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
-.media-item img, .media-item video {
+
+.gallery-carousel-item {
+  display: none;
+  width: 100%;
+  aspect-ratio: 16/10;
+}
+
+.gallery-carousel-item.active {
+  display: block;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.gallery-carousel-item img,
+.gallery-carousel-item video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
-.media-item .delete-btn {
+
+.gallery-nav {
   position: absolute;
-  top: 5px;
-  right: 5px;
-  background: rgba(255,0,0,0.7);
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
   color: white;
-  border: none;
+  width: 55px;
+  height: 55px;
   border-radius: 50%;
-  width: 24px;
-  height: 24px;
+  font-size: 1.3rem;
   cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* ----------- CARRUSEL TUR�STICO ----------- */
-#tourismSection {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  border-radius: 16px;
-  padding: 2.5rem 2rem;
-  margin-bottom: 3rem;
+.gallery-nav:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
-#tourismSection h2 {
+.gallery-prev {
+  left: 1.5rem;
+}
+
+.gallery-next {
+  right: 1.5rem;
+}
+
+.gallery-counter {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   BOOKING / RESERVA
+   ============================================ */
+#bookingSection {
+  background: linear-gradient(135deg,
+      var(--primary) 0%,
+      var(--primary-dark) 50%,
+      #0369a1 100%);
+  border-radius: 30px;
+  padding: 5rem 4rem;
+  color: white;
+  box-shadow: 0 25px 70px rgba(14, 165, 233, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+#bookingSection::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+#bookingSection h2 {
+  color: white;
+  position: relative;
+  z-index: 1;
+}
+
+#bookingSection h2::after {
+  background: white;
+}
+
+.booking-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.calendar-box {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  padding: 3rem;
+  border-radius: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.calendar-box label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.5px;
+}
+
+.calendar-box input[type="date"] {
+  width: 100%;
+  padding: 1.2rem;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.05rem;
+  margin-bottom: 1.75rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+.calendar-box input[type="date"]:focus {
+  outline: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.price-output {
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--primary);
+  padding: 2rem;
+  border-radius: 18px;
+  font-size: 1.1rem;
+  font-weight: 800;
   text-align: center;
-  font-size: 2rem;
-  color: #1a1a2e;
-  margin-bottom: 0.5rem;
+  margin: 2rem 0;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  letter-spacing: 0.5px;
+}
+
+.calendar-box button {
+  width: 100%;
+  padding: 1.5rem;
+  background: white;
+  color: var(--primary);
+  border: none;
+  border-radius: 18px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.5px;
+}
+
+.calendar-box button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  background: var(--light);
+}
+
+/* ============================================
+   DESCRIPCIÓN
+   ============================================ */
+#descriptionSection {
+  background: white;
+  border-radius: 30px;
+  padding: 5rem 4rem;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.05);
+  margin-top: 4rem;
+}
+
+.descripcion {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: var(--gray);
+  font-weight: 300;
+}
+
+.descripcion ul {
+  list-style: none;
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.descripcion li {
+  padding: 1.5rem;
+  background: var(--light);
+  border-left: 5px solid var(--primary);
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  color: var(--dark);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.descripcion li:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-8px) translateX(5px);
+  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
+}
+
+/* ============================================
+   TURISMO / CARRUSEL
+   ============================================ */
+#tourismSection {
+  background: var(--light);
+  border-radius: 30px;
+  padding: 5rem 0;
 }
 
 .tourism-subtitle {
   text-align: center;
-  color: #666;
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
+  font-size: 1.2rem;
+  color: var(--gray);
+  margin-top: -3.5rem;
+  margin-bottom: 4rem;
+  font-weight: 300;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .tourism-carousel {
   position: relative;
-  max-width: 900px;
+  max-width: 1200px;
   margin: 0 auto;
-  overflow: hidden;
+  perspective: 1000px;
 }
 
 .carousel-container {
   position: relative;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  border-radius: 24px;
   overflow: hidden;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+  background: var(--dark);
 }
 
 .carousel-slide {
   display: none;
-  animation: fadeIn 0.5s ease-in-out;
+  position: relative;
+  min-height: 650px;
 }
 
 .carousel-slide.active {
   display: block;
+  animation: fadeInSlide 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .carousel-image {
   width: 100%;
-  height: 400px;
+  height: 650px;
   object-fit: cover;
-  display: block;
+  filter: brightness(0.85);
+  transition: filter 0.5s;
+}
+
+.carousel-slide:hover .carousel-image {
+  filter: brightness(0.7);
 }
 
 .carousel-content {
-  padding: 2rem;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top,
+      rgba(15, 23, 42, 0.95) 0%,
+      rgba(15, 23, 42, 0.8) 50%,
+      transparent 100%);
+  color: white;
+  padding: 4rem;
+  transform: translateY(20px);
+  transition: transform 0.5s;
 }
 
-.carousel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
-  gap: 1rem;
+.carousel-slide:hover .carousel-content {
+  transform: translateY(0);
 }
 
 .carousel-title {
-  font-size: 1.8rem;
-  color: #029be5;
-  margin: 0;
-  font-weight: 700;
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  letter-spacing: -1px;
 }
 
 .carousel-location-info {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.3rem;
+  gap: 2.5rem;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  opacity: 0.9;
 }
 
 .carousel-distance,
 .carousel-time {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-  color: #666;
-}
-
-.carousel-distance i,
-.carousel-time i {
-  color: #029be5;
+  gap: 0.75rem;
 }
 
 .carousel-short-desc {
   font-size: 1.1rem;
-  color: #555;
-  font-style: italic;
-  margin-bottom: 1rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--secondary);
 }
 
 .carousel-full-desc {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: #333;
-  margin-bottom: 1.5rem;
-}
-
-.carousel-activities {
-  background: #f8f9fa;
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  opacity: 0.95;
+  max-width: 800px;
 }
 
 .carousel-activities h4 {
-  color: #029be5;
-  margin-top: 0;
-  margin-bottom: 1rem;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  color: var(--primary);
 }
 
 .activities-list {
   list-style: none;
-  padding: 0;
-  margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
 }
 
 .activities-list li {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  background: white;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  color: #333;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.activities-list li:hover {
-  transform: translateX(5px);
-  box-shadow: 0 2px 8px rgba(2, 155, 229, 0.2);
-}
-
-.activities-list li i {
-  color: #17a262;
+  gap: 0.75rem;
   font-size: 1.1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.activities-list i {
+  color: var(--secondary);
 }
 
 .carousel-nav {
   position: absolute;
-  top: 200px;
+  top: 50%;
   transform: translateY(-50%);
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 1rem;
-  pointer-events: none;
-}
-
-.carousel-btn {
-  pointer-events: all;
-  background: rgba(255, 255, 255, 0.9);
-  border: none;
-  width: 50px;
-  height: 50px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
+  font-size: 1.1rem;
   cursor: pointer;
+  transition: all 0.3s;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  color: #029be5;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  transition: all 0.3s;
 }
 
-.carousel-btn:hover {
-  background: #029be5;
-  color: white;
-  transform: scale(1.1);
+.carousel-nav:hover {
+  background: white;
+  color: var(--dark);
+  transform: translateY(-50%) scale(1.15);
 }
 
-.carousel-btn:active {
-  transform: scale(0.95);
+.carousel-prev {
+  left: 2rem;
+}
+
+.carousel-next {
+  right: 2rem;
 }
 
 .carousel-dots {
   display: flex;
   justify-content: center;
-  gap: 0.8rem;
-  margin-top: 1.5rem;
-  padding: 1rem 0;
+  gap: 1.2rem;
+  margin-top: 2.5rem;
 }
 
 .carousel-dot {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: #ccc;
+  background: var(--gray);
   border: none;
   cursor: pointer;
   transition: all 0.3s;
-  padding: 0;
+  opacity: 0.5;
 }
 
+.carousel-dot.active,
 .carousel-dot:hover {
-  background: #029be5;
-  transform: scale(1.2);
-}
-
-.carousel-dot.active {
-  background: #029be5;
-  width: 32px;
-  border-radius: 6px;
+  background: var(--primary);
+  transform: scale(1.4);
+  opacity: 1;
 }
 
 .carousel-thumbnails {
   display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
+  gap: 1.5rem;
+  margin-top: 3rem;
   overflow-x: auto;
-  padding: 1rem 0;
-  scrollbar-width: thin;
-  scrollbar-color: #029be5 #f0f0f0;
+  padding: 1.5rem 0.5rem;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
 }
 
 .carousel-thumbnails::-webkit-scrollbar {
-  height: 8px;
-}
-
-.carousel-thumbnails::-webkit-scrollbar-track {
-  background: #f0f0f0;
-  border-radius: 4px;
-}
-
-.carousel-thumbnails::-webkit-scrollbar-thumb {
-  background: #029be5;
-  border-radius: 4px;
+  display: none;
 }
 
 .carousel-thumbnail {
   flex-shrink: 0;
-  width: 120px;
-  height: 80px;
-  border-radius: 8px;
+  width: 180px;
+  height: 120px;
+  border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
-  border: 3px solid transparent;
-  transition: all 0.3s;
   position: relative;
+  transition: all 0.4s;
+  border: 3px solid transparent;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .carousel-thumbnail:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transform: translateY(-8px);
 }
 
 .carousel-thumbnail.active {
-  border-color: #029be5;
-  box-shadow: 0 0 0 2px white, 0 0 0 4px #029be5;
+  border-color: var(--primary);
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4);
+  transform: translateY(-8px);
 }
 
 .carousel-thumbnail img {
@@ -581,66 +931,918 @@ footer {
   object-fit: cover;
 }
 
-.carousel-thumbnail-title {
+/* Miniaturas de Turismo */
+.tourism-thumbnails-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.tourism-thumbnails {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  overflow-x: auto;
+  padding: 1.5rem 0.5rem;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--light);
+}
+
+.tourism-thumbnails::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tourism-thumbnails::-webkit-scrollbar-track {
+  background: var(--light);
+  border-radius: 10px;
+}
+
+.tourism-thumbnails::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+.tourism-thumb {
+  flex-shrink: 0;
+  width: 180px;
+  height: 120px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 3px solid transparent;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tourism-thumb:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.tourism-thumb.active {
+  border-color: var(--primary);
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.5);
+  transform: translateY(-8px) scale(1.05);
+}
+
+.tourism-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.tourism-thumb:hover img {
+  transform: scale(1.1);
+}
+
+/* Wrapper del carrusel de turismo */
+.tourism-carousel-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.tourism-slides-container {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+  background: var(--dark);
+}
+
+/* ============================================
+   HOST / ANFITRIÓN
+   ============================================ */
+#hostSection {
+  background: white;
+  border-radius: 30px;
+  padding: 5rem 4rem;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.05);
+  margin-top: 4rem;
+}
+
+.host-profile {
+  display: flex;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.host-profile img {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 8px solid white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s;
+}
+
+.host-profile:hover img {
+  transform: scale(1.05) rotate(3deg);
+}
+
+.host-bio {
+  font-size: 1.3rem;
+  line-height: 1.9;
+  color: var(--gray);
+  position: relative;
+  padding: 2rem;
+  background: var(--light);
+  border-radius: 20px;
+  border-bottom-left-radius: 0;
+}
+
+.host-bio::before {
+  content: "";
   position: absolute;
-  bottom: 0;
+  top: -20px;
+  left: 20px;
+  font-size: 5rem;
+  color: var(--primary);
+  opacity: 0.2;
+  font-family: serif;
+}
+
+/* ============================================
+   FAQ
+   ============================================ */
+#faqSection {
+  background: var(--light);
+  border-radius: 30px;
+  padding: 5rem 2rem;
+  margin-top: 4rem;
+}
+
+.faq-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-question {
+  background: white;
+  padding: 1.75rem;
+  margin-bottom: 1rem;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-left: 6px solid var(--primary);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-question::after {
+  content: "+";
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--primary);
+}
+
+.faq-question:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateX(10px);
+}
+
+.faq-question:hover::after {
+  color: white;
+}
+
+.faq-answer {
+  display: none;
+  padding: 2rem;
+  background: white;
+  margin-bottom: 1.5rem;
+  border-radius: 16px;
+  line-height: 1.8;
+  color: var(--gray);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  font-size: 1.05rem;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   REVIEWS
+   ============================================ */
+#reviewsSection {
+  background: white;
+  border-radius: 30px;
+  padding: 5rem 4rem;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.05);
+  margin-top: 4rem;
+}
+
+.sugerencias-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.reviews-list {
+  list-style: none;
+  margin-bottom: 3rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.review-item {
+  background: var(--light);
+  padding: 2rem;
+  margin-bottom: 0;
+  border-radius: 16px;
+  border-left: 5px solid var(--secondary);
+  transition: all 0.3s;
+  font-size: 1.1rem;
+  color: var(--gray);
+  position: relative;
+}
+
+.review-item strong {
+  color: var(--dark);
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.review-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  background: white;
+}
+
+#suggestionBtn {
+  padding: 1.25rem 2.5rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+}
+
+#suggestionBtn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(14, 165, 233, 0.4);
+}
+
+/* ============================================
+   ADMIN
+   ============================================ */
+.admin-panel {
+  background: var(--light);
+  border-radius: 30px;
+  padding: 4rem;
+  margin-top: 5rem;
+  border: 4px dashed var(--gray);
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.admin-panel:hover {
+  opacity: 1;
+}
+
+.admin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+  padding: 2rem;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.admin-controls input,
+.admin-controls select {
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--light);
+  border-radius: 12px;
+  font-family: inherit;
+  flex: 1;
+  min-width: 200px;
+  transition: border-color 0.3s;
+}
+
+.admin-controls input:focus,
+.admin-controls select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.admin-controls button {
+  padding: 1rem 2.5rem;
+  background: var(--secondary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.admin-controls button:hover {
+  background: #059669;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+.media-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.media-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  aspect-ratio: 16/9;
+}
+
+.media-item img,
+.media-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+  transform: scale(1.15);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 4rem 2rem;
+  margin-top: 6rem;
+  position: relative;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  top: -30px;
   left: 0;
   right: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-  color: white;
-  padding: 0.5rem;
-  font-size: 0.75rem;
+  height: 60px;
+  background: var(--dark);
+  transform: skewY(-2deg);
+  z-index: -1;
+}
+
+footer a {
+  color: var(--primary);
+  text-decoration: none;
   font-weight: 600;
-  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+}
+
+footer a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s;
+}
+
+footer a:hover {
+  color: white;
+}
+
+footer a:hover::after {
+  width: 100%;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 4rem;
+  }
+
+  .booking-container {
+    gap: 2rem;
+  }
+
+  .host-profile {
+    gap: 2rem;
+  }
 }
 
 @media (max-width: 768px) {
-  #tourismSection {
-    padding: 1.5rem 1rem;
+  .nav-menu {
+    display: none;
   }
-  
-  .carousel-image {
-    height: 250px;
+
+  .nav-toggle {
+    display: block;
   }
-  
-  .carousel-content {
-    padding: 1.5rem;
+
+  section {
+    padding: 4rem 0;
   }
-  
-  .carousel-title {
-    font-size: 1.4rem;
+
+  .hero-title {
+    font-size: 3rem;
   }
-  
-  .carousel-header {
+
+  .hero-buttons {
     flex-direction: column;
-    align-items: flex-start;
+    width: 100%;
   }
-  
-  .carousel-location-info {
-    align-items: flex-start;
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
   }
-  
-  .activities-list {
+
+  .booking-container {
     grid-template-columns: 1fr;
   }
-  
-  .carousel-btn {
-    width: 40px;
-    height: 40px;
+
+  .calendar-box {
+    padding: 2rem;
+  }
+
+  #bookingSection::before {
+    display: none;
+  }
+
+  .host-profile {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .host-profile img {
+    margin: 0 auto;
+    width: 200px;
+    height: 200px;
+  }
+
+  .host-bio::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .carousel-slide {
+    min-height: 500px;
+  }
+
+  .carousel-image {
+    height: 500px;
+  }
+
+  .carousel-content {
+    padding: 2rem;
+  }
+
+  .carousel-title {
+    font-size: 2.2rem;
+  }
+
+  .carousel-nav {
+    width: 45px;
+    height: 45px;
     font-size: 1.2rem;
   }
-  
-  .carousel-nav {
-    top: 125px;
-    padding: 0 0.5rem;
+
+  .carousel-prev {
+    left: 1rem;
   }
-  
-  .carousel-thumbnails {
-    gap: 0.5rem;
+
+  .carousel-next {
+    right: 1rem;
   }
-  
-  .carousel-thumbnail {
-    width: 100px;
-    height: 70px;
+
+  .admin-controls {
+    flex-direction: column;
   }
+
+  .admin-controls input,
+  .admin-controls select {
+    width: 100%;
+  }
+
+  main {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .nav-brand {
+    font-size: 1.2rem;
+  }
+
+  #gallerySection,
+  #bookingSection,
+  #descriptionSection,
+  #hostSection,
+  #reviewsSection {
+    padding: 3rem 1.5rem;
+  }
+}
+
+
+/* CORRECCIÓN: Carrusel de Turismo Grande con Hover */
+.tourism-carousel-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+}
+
+.tourism-slides-container {
+  position: relative;
+  height: 650px;
+}
+
+.carousel-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  display: block !important;
+  /* Sobrescribir display none */
+  pointer-events: none;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+/* Efecto Zoom suave en la imagen al hacer hover */
+.tourism-carousel-wrapper:hover .carousel-image {
+  transform: scale(1.05);
+}
+
+.carousel-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  /* Fondo oscuro semitransparente */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem;
+  opacity: 0;
+  /* Oculto por defecto */
+  transition: opacity 0.4s ease-in-out;
+  backdrop-filter: blur(5px);
+}
+
+/* Mostrar contenido SOLO al hacer HOVER sobre el slide */
+.carousel-slide:hover .carousel-content {
+  opacity: 1;
+}
+
+/* Estilos de texto dentro del carrusel */
+.carousel-title {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.carousel-full-desc {
+  font-size: 1.2rem;
+  max-width: 800px;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.carousel-location-info {
+  display: flex;
+  gap: 2rem;
+  font-size: 1.1rem;
+  color: var(--secondary);
+  margin-bottom: 2rem;
+}
+
+.carousel-activities h4 {
+  color: var(--primary);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.activities-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.activities-list li {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Botones de navegación del carrusel de turimo */
+.tourism-carousel-wrapper .carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s;
+}
+
+.tourism-carousel-wrapper .carousel-nav:hover {
+  background: white;
+  color: var(--primary);
+}
+
+.tourism-carousel-wrapper .carousel-prev {
+  left: 20px;
+}
+
+.tourism-carousel-wrapper .carousel-next {
+  right: 20px;
+}
+
+.tourism-carousel-wrapper .carousel-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.tourism-carousel-wrapper .carousel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tourism-carousel-wrapper .carousel-dot.active {
+  background: white;
+  transform: scale(1.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tourism-slides-container {
+    height: 500px;
+  }
+
+  .carousel-title {
+    font-size: 2rem;
+  }
+
+  .carousel-content {
+    padding: 1.5rem;
+    justify-content: flex-end;
+    padding-bottom: 4rem;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .carousel-content {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  }
+
+  /* En móvil mostrar siempre */
+  .carousel-full-desc {
+    display: none;
+  }
+
+  /* Ocultar descripcion larga en movil */
+  .activities-list {
+    display: none;
+  }
+}
+
+/* NUEVO CSS PARA GALERÍA TIPO CARRUSEL Y MINIATURAS */
+
+/* 1. Estilos para Miniaturas en Turismo */
+.tourism-thumbnails-wrapper {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) transparent;
+}
+
+.tourism-thumbnails {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  min-width: max-content;
+  /* Asegura que no se aplasten */
+}
+
+.tourism-thumb {
+  width: 120px;
+  height: 80px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.3s;
+  border: 3px solid transparent;
+}
+
+.tourism-thumb:hover,
+.tourism-thumb.active {
+  opacity: 1;
+  border-color: var(--primary);
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.tourism-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 2. Transformar Galería Exclusiva en Carrusel (similar al principal) */
+/* Ocultamos el grid viejo si existe */
+.gallery-container {
+  display: flex !important;
+  /* Sobrescrito el grid */
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #000;
+  box-shadow: var(--shadow-xl);
+}
+
+.gallery-carousel-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gallery-carousel-item.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.gallery-carousel-item img,
+.gallery-carousel-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Para que se vea la foto entera sin cortar */
+  background: #000;
+}
+
+/* Flechas de navegación para la Galería */
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: all 0.3s;
+  backdrop-filter: blur(5px);
+}
+
+.gallery-nav:hover {
+  background: white;
+  color: var(--dark);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.gallery-prev {
+  left: 20px;
+}
+
+.gallery-next {
+  right: 20px;
+}
+
+/* Contador de fotos galería */
+.gallery-counter {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  z-index: 5;
 }

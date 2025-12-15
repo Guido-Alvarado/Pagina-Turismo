@@ -1,64 +1,109 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alojamiento Premium en Salta Capital</title>
-  
+
   <!-- Preconexión para recursos externos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
+
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:600,400&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- Font Awesome para iconos -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
-        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" 
-        crossorigin="anonymous" 
-        referrerpolicy="no-referrer">
-  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
   <!-- Hoja de estilos principal -->
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <div style="position: absolute; top: 18px; right: 32px; z-index: 20;">
-    <select id="langSelector" style="padding: 0.4em 1em; border-radius: 6px; font-size: 1em;">
-      <option value="es">Español</option>
-      <option value="en">English</option>
-      <option value="fr">Français</option>
-    </select>
-  </div>
-  <header id="headerContainer"></header>
+  <!-- Navegación moderna -->
+  <nav class="modern-nav">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <i class="fas fa-home"></i>
+        <span>MI.HOGAR.TU.HOGAR</span>
+      </div>
+      <div class="nav-menu">
+        <a href="#heroSection" class="nav-link">Inicio</a>
+        <a href="#gallerySection" class="nav-link">Galería</a>
+        <a href="#bookingSection" class="nav-link">Reservar</a>
+        <a href="#tourismSection" class="nav-link">Turismo</a>
+        <a href="#faqSection" class="nav-link">FAQ</a>
+        <select id="langSelector" class="lang-selector">
+          <option value="es">🇪🇸 ES</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="fr">🇫🇷 FR</option>
+        </select>
+      </div>
+      <button class="nav-toggle" id="navToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="heroSection" class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title" id="heroTitle"></h1>
+      <p class="hero-subtitle" id="heroSubtitle"></p>
+      <div class="hero-buttons">
+        <a href="#bookingSection" class="btn-primary">
+          <i class="fas fa-calendar-check"></i>
+          <span id="heroBtn">Reservar Ahora</span>
+        </a>
+        <a href="#gallerySection" class="btn-secondary">
+          <i class="fas fa-images"></i>
+          <span>Ver Galería</span>
+        </a>
+      </div>
+    </div>
+    <!-- Navegación con flechas para cambiar imagen de fondo -->
+    <button class="hero-nav hero-prev" id="heroPrev">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="hero-nav hero-next" id="heroNext">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </section>
+
   <main>
     <!-- GALERÍA DE FOTOS Y VIDEOS -->
     <section id="gallerySection"></section>
-    
+
     <!-- CALENDARIO Y RESERVA -->
     <section id="bookingSection"></section>
-    
+
     <!-- DESCRIPCIÓN DETALLADA -->
     <section id="descriptionSection"></section>
-    
+
     <!-- INFORMACIÓN TURÍSTICA -->
     <section id="tourismSection"></section>
-    
+
     <!-- PERFIL DEL ANFITRIÓN -->
     <section id="hostSection"></section>
-    
+
     <!-- PREGUNTAS FRECUENTES -->
     <section id="faqSection"></section>
-    
+
     <!-- SUGERENCIAS Y MEJORAS -->
     <section id="reviewsSection"></section>
-    
+
     <!-- PANEL DE ADMINISTRACIÓN (solo visible para el administrador) -->
     <section class="admin-panel" id="adminPanel"></section>
   </main>
-  
+
   <footer id="footerContainer"></footer>
 
   <!-- Script principal dinámico -->
   <script src="dynamic.js"></script>
 </body>
+
 </html>
